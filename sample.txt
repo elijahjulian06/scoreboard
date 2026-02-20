@@ -1,0 +1,10 @@
+
+setting led color to ring, flash and number 42
+
+{
+  "Content": "Set/Data/Smc",
+  "Address": "1001",
+  "CommandType": "SET_PARAMETER",
+  "Offset": "PRE_BUTTON_MODE",
+  "Payload": "ENABLED/42/COLGREEN/FLASH_RING"
+}

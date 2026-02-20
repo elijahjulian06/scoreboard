@@ -1,0 +1,13 @@
+{
+    "name": "node-red-project",
+    "description": "A Node-RED Project",
+    "version": "0.0.1",
+    "private": true,
+    "dependencies": {
+        "@wz2b/node-red-influxdb-line-protocol": "~0.2.0",
+        "node-red-contrib-influxdb": "~0.7.0",
+        "node-red-contrib-postgresql": "~0.14.2",
+        "node-red-contrib-powerbi": "~1.0.4",
+        "node-red-dx-postgresql": "~0.0.2"
+    }
+}

@@ -1,0 +1,2475 @@
+[
+    {
+        "id": "8111fa33ef8a9bd0",
+        "type": "tab",
+        "label": "Flow 4",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "a2b66c3032ee7190",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f4db0f70f1e4dcdf",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": true,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "7ec6ad8ddc4bc84a",
+        "type": "tab",
+        "label": "Flow 3",
+        "disabled": true,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "9da3316decaa41f7",
+        "type": "mqtt-broker",
+        "name": "mqtt",
+        "broker": "192.168.0.112",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "7463f4f00f0d91f0",
+        "type": "pgConfig",
+        "name": "",
+        "host": "127.0.0.1",
+        "port": 5432,
+        "dbname": "",
+        "max": 10,
+        "idleTimeout": 1000,
+        "connectionTimeout": 10000,
+        "user": "",
+        "password": ""
+    },
+    {
+        "id": "e4781471c216492e",
+        "type": "postgreSQLConfig",
+        "name": "",
+        "host": "postgres",
+        "hostFieldType": "str",
+        "port": 5432,
+        "portFieldType": "num",
+        "database": "scoreboard",
+        "databaseFieldType": "str",
+        "ssl": "false",
+        "sslFieldType": "bool",
+        "applicationName": "",
+        "applicationNameType": "str",
+        "max": 10,
+        "maxFieldType": "num",
+        "idle": 1000,
+        "idleFieldType": "num",
+        "connectionTimeout": 10000,
+        "connectionTimeoutFieldType": "num",
+        "user": "ejulian",
+        "userFieldType": "str",
+        "password": "admin",
+        "passwordFieldType": "str"
+    },
+    {
+        "id": "ca7b4b58797778f6",
+        "type": "influxdb",
+        "hostname": "127.0.0.1",
+        "port": 8086,
+        "protocol": "http",
+        "database": "database",
+        "name": "influxdb",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "1.x",
+        "url": "http://localhost:8086",
+        "timeout": 10,
+        "rejectUnauthorized": true
+    },
+    {
+        "id": "33ee1f57c5222b03",
+        "type": "inject",
+        "z": "8111fa33ef8a9bd0",
+        "name": "RESET TO PRESTATE",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 180,
+        "wires": [
+            [
+                "966a5b5783d036fa"
+            ]
+        ]
+    },
+    {
+        "id": "966a5b5783d036fa",
+        "type": "function",
+        "z": "8111fa33ef8a9bd0",
+        "name": "function 5",
+        "func": "msg.payload = {   \n    \"Content\": \"/Set/Data/Smc\",\n    \"Address\": \"ALL_SENSORS\",\n    \"CommandType\": \"SET_STATUS\",\n    \"Offset\": \"SPECIAL_COMMANDS\",\n    \"Payload\": \"PRE_PRESSED_STATE\"\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 180,
+        "wires": [
+            [
+                "d50c39a51ca53617",
+                "102ad1b70fc28b6d"
+            ]
+        ]
+    },
+    {
+        "id": "d50c39a51ca53617",
+        "type": "mqtt out",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 690,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "373a31e34406a50d",
+        "type": "inject",
+        "z": "8111fa33ef8a9bd0",
+        "name": "SET PRE STATE",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 420,
+        "wires": [
+            [
+                "611bc5cabc0a3475",
+                "f6265444fc0b8853",
+                "bea0401630ce99b8",
+                "3d36eafabf558b5e",
+                "dd795cc13d747957",
+                "bcb148b822fc1548",
+                "3b3aeb8a795bc68f"
+            ]
+        ]
+    },
+    {
+        "id": "dd795cc13d747957",
+        "type": "function",
+        "z": "8111fa33ef8a9bd0",
+        "name": "Money Button",
+        "func": "msg.payload = {\n    \"Content\": \"Set/Data/Smc\",\n    \"Address\": \"1000\",\n    \"CommandType\": \"SET_PARAMETER\",\n    \"Offset\": \"PRE_BUTTON_MODE\",\n    \"Payload\": \"ENABLED//COLGREEN/FLASH_RING/Add@\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 260,
+        "wires": [
+            [
+                "5f40f76796f36f7e"
+            ]
+        ]
+    },
+    {
+        "id": "3d36eafabf558b5e",
+        "type": "function",
+        "z": "8111fa33ef8a9bd0",
+        "name": "Sean",
+        "func": "msg.payload = {\n  \"Content\": \"Set/Data/Smc\",\n  \"Address\": \"1001\",\n  \"CommandType\": \"SET_PARAMETER\",\n  \"Offset\": \"PRE_BUTTON_MODE\",\n  \"Payload\": \"ENABLED//COLCYAN/SOLID_RING/SEAn\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 310,
+        "y": 320,
+        "wires": [
+            [
+                "5428fcbbe8b41ac3"
+            ]
+        ]
+    },
+    {
+        "id": "bea0401630ce99b8",
+        "type": "function",
+        "z": "8111fa33ef8a9bd0",
+        "name": "Erin",
+        "func": "msg.payload = {\n  \"Content\": \"Set/Data/Smc\",\n  \"Address\": \"1002\",\n  \"CommandType\": \"SET_PARAMETER\",\n  \"Offset\": \"PRE_BUTTON_MODE\",\n  \"Payload\": \"ENABLED//COLGREEN/SOLID_RING/ErIn\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 310,
+        "y": 380,
+        "wires": [
+            [
+                "30512155e778ae73"
+            ]
+        ]
+    },
+    {
+        "id": "f6265444fc0b8853",
+        "type": "function",
+        "z": "8111fa33ef8a9bd0",
+        "name": "Allyshia",
+        "func": "msg.payload = {\n  \"Content\": \"Set/Data/Smc\",\n  \"Address\": \"1003\",\n  \"CommandType\": \"SET_PARAMETER\",\n  \"Offset\": \"PRE_BUTTON_MODE\",\n  \"Payload\": \"ENABLED//COLMAGENTA/SOLID_RING/ALLY\"\n}\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 320,
+        "y": 440,
+        "wires": [
+            [
+                "d0e5e937db67e13c"
+            ]
+        ]
+    },
+    {
+        "id": "611bc5cabc0a3475",
+        "type": "function",
+        "z": "8111fa33ef8a9bd0",
+        "name": "Eileen",
+        "func": "msg.payload = {\n    \"Content\": \"Set/Data/Smc\",\n    \"Address\": \"1004\",\n    \"CommandType\": \"SET_PARAMETER\",\n    \"Offset\": \"PRE_BUTTON_MODE\",\n    \"Payload\": \"ENABLED//COLBLUE/SOLID_RING/@ES@\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 310,
+        "y": 500,
+        "wires": [
+            [
+                "a8ff6ee83b0ff847"
+            ]
+        ]
+    },
+    {
+        "id": "5d1c43a1a99941b6",
+        "type": "inject",
+        "z": "8111fa33ef8a9bd0",
+        "name": "SET POST STATE",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 680,
+        "wires": [
+            [
+                "29ed23313ca38cb7"
+            ]
+        ]
+    },
+    {
+        "id": "29ed23313ca38cb7",
+        "type": "function",
+        "z": "8111fa33ef8a9bd0",
+        "name": "all",
+        "func": "msg.payload = {\n    \"Content\": \"Set/Data/Smc\",\n    \"Address\": \"ALL_SENSORS\",\n    \"CommandType\": \"SET_PARAMETER\",\n    \"Offset\": \"POST_BUTTON_MODE\",\n    \"Payload\": \"LONGPRESS_ENABLED//COLGREEN/FLASH_RING/GOOd\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 680,
+        "wires": [
+            [
+                "f1db4b2ac5c520db",
+                "c961e6b5848ba125"
+            ]
+        ]
+    },
+    {
+        "id": "5f40f76796f36f7e",
+        "type": "mqtt out",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 650,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "5428fcbbe8b41ac3",
+        "type": "mqtt out",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 590,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "30512155e778ae73",
+        "type": "mqtt out",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 590,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "d0e5e937db67e13c",
+        "type": "mqtt out",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 610,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "a8ff6ee83b0ff847",
+        "type": "mqtt out",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 590,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "f1db4b2ac5c520db",
+        "type": "mqtt out",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 670,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "bcb148b822fc1548",
+        "type": "function",
+        "z": "8111fa33ef8a9bd0",
+        "name": "Tyler",
+        "func": "msg.payload = {\n    \"Content\": \"Set/Data/Smc\",\n    \"Address\": \"1000\",\n    \"CommandType\": \"SET_PARAMETER\",\n    \"Offset\": \"PRE_BUTTON_MODE\",\n    \"Payload\": \"ENABLED//COLYELLOW/SOLID_RING/bOrd\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 310,
+        "y": 560,
+        "wires": [
+            [
+                "8d4ca4705c0b59a5"
+            ]
+        ]
+    },
+    {
+        "id": "3b3aeb8a795bc68f",
+        "type": "function",
+        "z": "8111fa33ef8a9bd0",
+        "name": "Eli",
+        "func": "msg.payload = {\n    \"Content\": \"Set/Data/Smc\",\n    \"Address\": \"1001\",\n    \"CommandType\": \"SET_PARAMETER\",\n    \"Offset\": \"PRE_BUTTON_MODE\",\n    \"Payload\": \"ENABLED//COLWHITE/SOLID_RING/ELI\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 309.566650390625,
+        "y": 603.7666625976562,
+        "wires": [
+            [
+                "2991d172a00aabb5"
+            ]
+        ]
+    },
+    {
+        "id": "8d4ca4705c0b59a5",
+        "type": "mqtt out",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-CruelRuralGround/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 610,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "2991d172a00aabb5",
+        "type": "mqtt out",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-CruelRuralGround/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 610,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "e890c20bdeeb95be",
+        "type": "inject",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 840,
+        "wires": [
+            [
+                "c9646e1d79edf093"
+            ]
+        ]
+    },
+    {
+        "id": "c9646e1d79edf093",
+        "type": "function",
+        "z": "8111fa33ef8a9bd0",
+        "name": "function 1",
+        "func": "\nmsg.payload = {\n    \"Address\": \"HUB\",\n    \"CommandType\": \"SET_PARAMETER\",\n    \"Offset\": \"\",\n    \"Payload\": \"1000/1001/1002/1003/1004\"\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 840,
+        "wires": [
+            [
+                "9d6f7d32c0f56167",
+                "0b6592a2cb78393f"
+            ]
+        ]
+    },
+    {
+        "id": "0b6592a2cb78393f",
+        "type": "mqtt out",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 730,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "9d6f7d32c0f56167",
+        "type": "mqtt out",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-CruelRuralGround/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 750,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "102ad1b70fc28b6d",
+        "type": "mqtt out",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-CruelRuralGround/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 670,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "c961e6b5848ba125",
+        "type": "mqtt out",
+        "z": "8111fa33ef8a9bd0",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-CruelRuralGround/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 690,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "469ff307f3c81106",
+        "type": "mqtt in",
+        "z": "a2b66c3032ee7190",
+        "name": "1stSeh",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Pub/Data/Smc",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "9da3316decaa41f7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 300,
+        "wires": [
+            [
+                "c4821ee7db06670c",
+                "e46c512d08ae1829",
+                "c6fb99c5046e6f66",
+                "88d785cf991580b3",
+                "c2be6c09f7523756"
+            ]
+        ]
+    },
+    {
+        "id": "c4821ee7db06670c",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "Money",
+        "func": "let address = msg.payload.Address;\n\nif (address === \"1000\") {\n\n    let revenue = Number(flow.get(\"revenue\")) || 0;\n\n    if (msg.payload.Payload === \"POST_PRESSED_STATE\") {\n        revenue += 4;\n    }\n    else if (msg.payload.Payload === \"LONGPRESS_STATE\") {  // <-- check spelling!\n        revenue -= 8;\n    }\n\n    if (revenue < 0) {\n        revenue = 0;\n    }\n\n    flow.set(\"revenue\", revenue);\n\n    return msg;\n}\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 290,
+        "y": 140,
+        "wires": [
+            [
+                "f467f7474b97b4b9",
+                "8e5eb1a8af023aab"
+            ]
+        ]
+    },
+    {
+        "id": "90b6e4240d094851",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "function 3",
+        "func": "flow.set(\"revenue\", 0);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 100,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "26346cd77fc480f3",
+        "type": "inject",
+        "z": "a2b66c3032ee7190",
+        "name": "ResetMoney",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 110,
+        "y": 20,
+        "wires": [
+            [
+                "90b6e4240d094851"
+            ]
+        ]
+    },
+    {
+        "id": "f467f7474b97b4b9",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "function 4",
+        "func": "let revenue = Number(flow.get(\"revenue\")) || 0;\n\nlet r, g, b, e;\n\nif (revenue <= 30) {\n    r = 255; g = 0; b = 0; e = 1;\n}\nelse if (revenue <= 60) {\n    r = 255; g = 255; b = 0; e = 1;\n}\nelse {\n    r = 0; g = 255; b = 0; e = 4;\n}\n\nmsg.payload = {\n    LED_STRIP_1: {\n        Active: true,\n        Segments: [\n            {\n                StartLED: 0,\n                StopLED: revenue,\n                Speed: 190,\n                Effect: e,\n                Colors: [\n                    { R: r, G: g, B: b },\n                    { R: r, G: g, B: b }\n                ]\n            }\n        ]\n    }\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 140,
+        "wires": [
+            [
+                "2f986c26b0d076e4"
+            ]
+        ]
+    },
+    {
+        "id": "2f986c26b0d076e4",
+        "type": "mqtt out",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/LedStrip",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 940,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "0f69df1a4c5ac138",
+        "type": "inject",
+        "z": "a2b66c3032ee7190",
+        "name": "RESET WIG GOALS",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "1ab6cd36e905a48f"
+            ]
+        ]
+    },
+    {
+        "id": "e46c512d08ae1829",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "Sean",
+        "func": "let address = msg.payload.Address;\n\nif (address === \"1001\") {\n\n    let seanWigGoal = Number(flow.get(\"seanWigGoal\")) || 0;\n\n    if (msg.payload.Payload === \"POST_PRESSED_STATE\") {\n        seanWigGoal += 1;\n    }\n    else if (msg.payload.Payload === \"LONGPRESS_STATE\") {  // <-- check spelling!\n        seanWigGoal -= 1;\n    }\n\n    if (seanWigGoal < 0) {\n        seanWigGoal = 0;\n    }\n\n    flow.set(\"seanWigGoal\", seanWigGoal);\n\n    return msg;\n}\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 290,
+        "y": 240,
+        "wires": [
+            [
+                "501fd8ec9089fc29",
+                "330c356d1d100e64"
+            ]
+        ]
+    },
+    {
+        "id": "1ab6cd36e905a48f",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "function 9",
+        "func": "flow.set(\"seanWigGoal\", 0);\nflow.set(\"erinWigGoal\", 0);\nflow.set(\"allyshiaWigGoal\", 0);\nflow.set(\"eileenWigGoal\", 0);\nflow.set(\"eliWigGoal\", 0);\nflow.set(\"tylerWigGoal\", 0);\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 100,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c6fb99c5046e6f66",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "erin",
+        "func": "let address = msg.payload.Address;\n\nif (address === \"1002\") {\n\n    let erinWigGoal = Number(flow.get(\"erinWigGoal\")) || 0;\n\n    if (msg.payload.Payload === \"POST_PRESSED_STATE\") {\n        erinWigGoal += 1;\n    }\n    else if (msg.payload.Payload === \"LONGPRESS_STATE\") {  // <-- check spelling!\n        erinWigGoal -= 1;\n    }\n\n    if (erinWigGoal < 0) {\n        erinWigGoal = 0;\n    }\n\n    flow.set(\"erinWigGoal\", erinWigGoal);\n\n    return msg;\n}\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 280,
+        "wires": [
+            [
+                "cdf6ce57f98f1d33"
+            ]
+        ]
+    },
+    {
+        "id": "88d785cf991580b3",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "Allyshia",
+        "func": "let address = msg.payload.Address;\n\nif (address === \"1003\") {\n    let allyshiaWigGoal = Number(flow.get(\"allyshiaWigGoal\")) || 0;\n\n    if (msg.payload.Payload === \"POST_PRESSED_STATE\") {\n        allyshiaWigGoal += 1;\n    }\n    else if (msg.payload.Payload === \"LONGPRESS_STATE\") {  // <-- check spelling!\n        allyshiaWigGoal -= 1;\n    }\n\n    if (allyshiaWigGoal < 0) {\n        allyshiaWigGoal = 0;\n    }\n\n    flow.set(\"allyshiaWigGoal\", allyshiaWigGoal);\n\n    return msg;\n}\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 320,
+        "wires": [
+            [
+                "f7a42d0f1e8aef44"
+            ]
+        ]
+    },
+    {
+        "id": "c2be6c09f7523756",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "Eileen",
+        "func": "let address = msg.payload.Address;\n\nif (address === \"1004\") {\n\n    let eileenWigGoal = Number(flow.get(\"eileenWigGoal\")) || 0;\n\n    if (msg.payload.Payload === \"POST_PRESSED_STATE\") {\n        eileenWigGoal += 1;\n    }\n    else if (msg.payload.Payload === \"LONGPRESS_STATE\") {  // <-- check spelling!\n        eileenWigGoal -= 1;\n    }\n\n    if (eileenWigGoal < 0) {\n        eileenWigGoal = 0;\n    }\n\n    flow.set(\"eileenWigGoal\", eileenWigGoal);\n\n    return msg;\n}\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 380,
+        "wires": [
+            [
+                "2e2eb522310ceb31"
+            ]
+        ]
+    },
+    {
+        "id": "8e5eb1a8af023aab",
+        "type": "delay",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "2",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 480,
+        "y": 80,
+        "wires": [
+            [
+                "88119d8b51040fcd"
+            ]
+        ]
+    },
+    {
+        "id": "88119d8b51040fcd",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "function 6",
+        "func": "msg.payload = msg.payload = {\n    \"Content\": \"/Set/Data/Smc\",\n    \"Address\": \"1000\",\n    \"CommandType\": \"SET_STATUS\",\n    \"Offset\": \"SPECIAL_COMMANDS\",\n    \"Payload\": \"PRE_PRESSED_STATE\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 80,
+        "wires": [
+            [
+                "7ff4db53ccb40532"
+            ]
+        ]
+    },
+    {
+        "id": "7ff4db53ccb40532",
+        "type": "mqtt out",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 910,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "501fd8ec9089fc29",
+        "type": "delay",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "2",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 480,
+        "y": 180,
+        "wires": [
+            [
+                "eb9e0a2da3b574d3"
+            ]
+        ]
+    },
+    {
+        "id": "eb9e0a2da3b574d3",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "function 7",
+        "func": "msg.payload = msg.payload = {\n    \"Content\": \"/Set/Data/Smc\",\n    \"Address\": \"1001\",\n    \"CommandType\": \"SET_STATUS\",\n    \"Offset\": \"SPECIAL_COMMANDS\",\n    \"Payload\": \"PRE_PRESSED_STATE\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 180,
+        "wires": [
+            [
+                "b957367e7206e7f2"
+            ]
+        ]
+    },
+    {
+        "id": "b957367e7206e7f2",
+        "type": "mqtt out",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 910,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "cdf6ce57f98f1d33",
+        "type": "delay",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "2",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 500,
+        "y": 280,
+        "wires": [
+            [
+                "268332630f9e1cd1"
+            ]
+        ]
+    },
+    {
+        "id": "268332630f9e1cd1",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "function 14",
+        "func": "msg.payload = msg.payload = {\n    \"Content\": \"/Set/Data/Smc\",\n    \"Address\": \"1002\",\n    \"CommandType\": \"SET_STATUS\",\n    \"Offset\": \"SPECIAL_COMMANDS\",\n    \"Payload\": \"PRE_PRESSED_STATE\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 650,
+        "y": 280,
+        "wires": [
+            [
+                "9409af68dea898d0"
+            ]
+        ]
+    },
+    {
+        "id": "9409af68dea898d0",
+        "type": "mqtt out",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 930,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "f7a42d0f1e8aef44",
+        "type": "delay",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "2",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 480,
+        "y": 320,
+        "wires": [
+            [
+                "4308f5d42ecdcaa2"
+            ]
+        ]
+    },
+    {
+        "id": "4308f5d42ecdcaa2",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "function 15",
+        "func": "msg.payload = msg.payload = {\n    \"Content\": \"/Set/Data/Smc\",\n    \"Address\": \"1003\",\n    \"CommandType\": \"SET_STATUS\",\n    \"Offset\": \"SPECIAL_COMMANDS\",\n    \"Payload\": \"PRE_PRESSED_STATE\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 320,
+        "wires": [
+            [
+                "ccd986ace807e31b"
+            ]
+        ]
+    },
+    {
+        "id": "ccd986ace807e31b",
+        "type": "mqtt out",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 930,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "ffa5ac085840d643",
+        "type": "mqtt out",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-EliteUglyFeed/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 930,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "2e2eb522310ceb31",
+        "type": "delay",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "2",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 480,
+        "y": 380,
+        "wires": [
+            [
+                "aeef4bf7ce57928a"
+            ]
+        ]
+    },
+    {
+        "id": "aeef4bf7ce57928a",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "function 16",
+        "func": "msg.payload = msg.payload = {\n    \"Content\": \"/Set/Data/Smc\",\n    \"Address\": \"1004\",\n    \"CommandType\": \"SET_STATUS\",\n    \"Offset\": \"SPECIAL_COMMANDS\",\n    \"Payload\": \"PRE_PRESSED_STATE\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 380,
+        "wires": [
+            [
+                "ffa5ac085840d643"
+            ]
+        ]
+    },
+    {
+        "id": "88dfae26595e13af",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "eli",
+        "func": "let address = msg.payload.Address;\n\nif (address === \"1001\") {\n\n    let eliWigGoal = Number(flow.get(\"eliWigGoal\")) || 0;\n\n    if (msg.payload.Payload === \"POST_PRESSED_STATE\") {\n        eliWigGoal += 1;\n    }\n    else if (msg.payload.Payload === \"LONGPRESS_STATE\") {  // <-- check spelling!\n        eliWigGoal -= 1;\n    }\n\n    if (eliWigGoal < 0) {\n        eliWigGoal = 0;\n    }\n\n    flow.set(\"eliWigGoal\", eliWigGoal);\n\n    return msg;\n}\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 500,
+        "wires": [
+            [
+                "7a41b2179e9c8bd6"
+            ]
+        ]
+    },
+    {
+        "id": "7596a4dd04341b1f",
+        "type": "mqtt in",
+        "z": "a2b66c3032ee7190",
+        "name": "2nd SEH",
+        "topic": "captron.com/SEH201/nd/EU-CruelRuralGround/Pub/Data/Smc",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "9da3316decaa41f7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 80,
+        "y": 440,
+        "wires": [
+            [
+                "88dfae26595e13af",
+                "24f9eb5c7f306a52"
+            ]
+        ]
+    },
+    {
+        "id": "24f9eb5c7f306a52",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "tyler",
+        "func": "let address = msg.payload.Address;\n\nif (address === \"1000\") {\n\n    let tylerWigGoal = Number(flow.get(\"tylerWigGoal\")) || 0;\n\n    if (msg.payload.Payload === \"POST_PRESSED_STATE\") {\n        tylerWigGoal += 1;\n    }\n    else if (msg.payload.Payload === \"LONGPRESS_STATE\") {  // <-- check spelling!\n        tylerWigGoal -= 1;\n    }\n\n    if (tylerWigGoal < 0) {\n        tylerWigGoal = 0;\n    }\n\n    flow.set(\"tylerWigGoal\", tylerWigGoal);\n\n    return msg;\n}\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 270,
+        "y": 440,
+        "wires": [
+            [
+                "6dfab179520e7f32"
+            ]
+        ]
+    },
+    {
+        "id": "6dfab179520e7f32",
+        "type": "delay",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "2",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 480,
+        "y": 440,
+        "wires": [
+            [
+                "dfd1520cfa75755b"
+            ]
+        ]
+    },
+    {
+        "id": "dfd1520cfa75755b",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "function 18",
+        "func": "msg.payload = msg.payload = {\n    \"Content\": \"/Set/Data/Smc\",\n    \"Address\": \"1000\",\n    \"CommandType\": \"SET_STATUS\",\n    \"Offset\": \"SPECIAL_COMMANDS\",\n    \"Payload\": \"PRE_PRESSED_STATE\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 440,
+        "wires": [
+            [
+                "fb510c2fb1d0cd3e"
+            ]
+        ]
+    },
+    {
+        "id": "fb510c2fb1d0cd3e",
+        "type": "mqtt out",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-CruelRuralGround/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 950,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "4df80674624b5309",
+        "type": "mqtt out",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "topic": "captron.com/SEH201/nd/EU-CruelRuralGround/Set/Data/Smc",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 950,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "9e18801e2d942332",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "function 19",
+        "func": "msg.payload = msg.payload = {\n    \"Content\": \"/Set/Data/Smc\",\n    \"Address\": \"1001\",\n    \"CommandType\": \"SET_STATUS\",\n    \"Offset\": \"SPECIAL_COMMANDS\",\n    \"Payload\": \"PRE_PRESSED_STATE\"\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 500,
+        "wires": [
+            [
+                "4df80674624b5309"
+            ]
+        ]
+    },
+    {
+        "id": "7a41b2179e9c8bd6",
+        "type": "delay",
+        "z": "a2b66c3032ee7190",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "2",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 480,
+        "y": 500,
+        "wires": [
+            [
+                "9e18801e2d942332"
+            ]
+        ]
+    },
+    {
+        "id": "330c356d1d100e64",
+        "type": "function",
+        "z": "a2b66c3032ee7190",
+        "name": "function 8",
+        "func": "let seanWigGoal = Number(flow.get(\"seanWigGoal\")) || 0;\nlet total = 10;\nmsg.payload = {\n    \"seanWigGoal\": seanWigGoal,\n    \"total\": 10\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 240,
+        "wires": [
+            [
+                "1df2c716faa5d7c1"
+            ]
+        ]
+    },
+    {
+        "id": "1df2c716faa5d7c1",
+        "type": "influxdb out",
+        "z": "a2b66c3032ee7190",
+        "influxdb": "ca7b4b58797778f6",
+        "name": "seanout",
+        "measurement": "",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "organisation",
+        "bucket": "bucket",
+        "x": 620,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "inject_on",
+        "type": "inject",
+        "z": "f4db0f70f1e4dcdf",
+        "name": "Turn On",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "turn on",
+        "payloadType": "str",
+        "x": 220,
+        "y": 160,
+        "wires": [
+            [
+                "switch_control"
+            ]
+        ]
+    },
+    {
+        "id": "inject_off",
+        "type": "inject",
+        "z": "f4db0f70f1e4dcdf",
+        "name": "Turn Off",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": "",
+        "topic": "",
+        "payload": "turn off",
+        "payloadType": "str",
+        "x": 220,
+        "y": 220,
+        "wires": [
+            [
+                "switch_control"
+            ]
+        ]
+    },
+    {
+        "id": "switch_control",
+        "type": "switch",
+        "z": "f4db0f70f1e4dcdf",
+        "name": "Control Switch",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "turn on",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "turn off",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 400,
+        "y": 190,
+        "wires": [
+            [
+                "change_start"
+            ],
+            [
+                "change_stop"
+            ]
+        ]
+    },
+    {
+        "id": "change_start",
+        "type": "change",
+        "z": "f4db0f70f1e4dcdf",
+        "name": "Set Start",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "start",
+                "tot": "str"
+            }
+        ],
+        "x": 580,
+        "y": 160,
+        "wires": [
+            [
+                "trigger_repeater"
+            ]
+        ]
+    },
+    {
+        "id": "change_stop",
+        "type": "change",
+        "z": "f4db0f70f1e4dcdf",
+        "name": "Set Stop",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "stop",
+                "tot": "str"
+            }
+        ],
+        "x": 580,
+        "y": 220,
+        "wires": [
+            [
+                "trigger_repeater"
+            ]
+        ]
+    },
+    {
+        "id": "trigger_repeater",
+        "type": "trigger",
+        "z": "f4db0f70f1e4dcdf",
+        "name": "Repeater",
+        "op1": "ON",
+        "op2": "stop",
+        "op1type": "str",
+        "op2type": "str",
+        "duration": "-50",
+        "extend": false,
+        "overrideDelay": false,
+        "units": "ms",
+        "reset": "stop",
+        "bytopic": "all",
+        "topic": "payload",
+        "outputs": 1,
+        "x": 760,
+        "y": 190,
+        "wires": [
+            [
+                "05d044c0b6a9fc0d"
+            ]
+        ]
+    },
+    {
+        "id": "be58b71d34490a14",
+        "type": "mqtt out",
+        "z": "f4db0f70f1e4dcdf",
+        "name": "",
+        "topic": "ImpactProcessData/iolink/v1/devices/master1port1/processdata/value",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "9da3316decaa41f7",
+        "x": 1170,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "05d044c0b6a9fc0d",
+        "type": "function",
+        "z": "f4db0f70f1e4dcdf",
+        "name": "function 2",
+        "func": "\nmsg.payload = \n{   \n  \"setData\": {\n    \"iolink\": {\n      \"valid\": true,\n      \"value\": [\n                0, //unused \n                100, // digit brightness\n                65, //4\n                66, //3\n                67, //2\n                65, //digit 1\n                2, // freq\n                1, // effect\n                0, //blue \n                255, //green\n                255, //red\n                100, //LED brighness\n                255,\n                255],//active leds \n    },\n    \"iqValue\": false\n  }\n\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 200,
+        "wires": [
+            [
+                "be58b71d34490a14"
+            ]
+        ]
+    },
+    {
+        "id": "51e512795cdc7657",
+        "type": "mqtt in",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Sean Data In",
+        "topic": "ImpactProcessData/iolink/v1/devices/master1port1/processdata/getdata/value",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "9da3316decaa41f7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 230,
+        "y": 180,
+        "wires": [
+            [
+                "2be9d326b667619a"
+            ]
+        ]
+    },
+    {
+        "id": "2b1a596d063ba88c",
+        "type": "mqtt in",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Eileen Data In",
+        "topic": "ImpactProcessData/iolink/v1/devices/master1port2/processdata/getdata/value",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "9da3316decaa41f7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 230,
+        "y": 240,
+        "wires": [
+            [
+                "bebf2185558e11b7"
+            ]
+        ]
+    },
+    {
+        "id": "aabf0bbf255321a5",
+        "type": "mqtt in",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Erin Data In",
+        "topic": "ImpactProcessData/iolink/v1/devices/master1port3/processdata/getdata/value",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "9da3316decaa41f7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 230,
+        "y": 300,
+        "wires": [
+            [
+                "cd68110b324bfedc"
+            ]
+        ]
+    },
+    {
+        "id": "b649f4d002a20ca8",
+        "type": "mqtt in",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Allyshia Data In",
+        "topic": "ImpactProcessData/iolink/v1/devices/master1port4/processdata/getdata/value",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "9da3316decaa41f7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 240,
+        "y": 360,
+        "wires": [
+            [
+                "2c5f7c3f9aa0a08b"
+            ]
+        ]
+    },
+    {
+        "id": "7fde710c4b231da3",
+        "type": "mqtt in",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Tyler Data In",
+        "topic": "ImpactProcessData/iolink/v1/devices/master1port5/processdata/getdata/value",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "9da3316decaa41f7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 230,
+        "y": 420,
+        "wires": [
+            [
+                "5a47aa4fe6cc0b79"
+            ]
+        ]
+    },
+    {
+        "id": "66aae682b0aba57f",
+        "type": "mqtt in",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Eli Data In",
+        "topic": "ImpactProcessData/iolink/v1/devices/master1port6/processdata/getdata/value",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "9da3316decaa41f7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 220,
+        "y": 480,
+        "wires": [
+            [
+                "511f53f761cd3206"
+            ]
+        ]
+    },
+    {
+        "id": "2be9d326b667619a",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Sean Input Parse",
+        "func": "let seanInput = msg.payload.iolink.value\nlet count = ((255 * seanInput[4]) + seanInput[5])\nmsg.payload = {\n\n    unused1 : seanInput[0],\n    unused2 : seanInput[1],\n    brigthness : seanInput[2],\n    actuationStrength: seanInput[3],\n    actuation : count,\n    actuationFlag : seanInput[6],\n    pin5 : seanInput[7],\n    pin4 : seanInput[8],\n    pin2 : seanInput[9]\n}\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 180,
+        "wires": [
+            [
+                "1125bd67cf385f8d"
+            ]
+        ]
+    },
+    {
+        "id": "bebf2185558e11b7",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Eileen Input Parse",
+        "func": "let eileenInput = msg.payload.iolink.value\nlet count = ((255 * eileenInput[4]) + eileenInput[5])\n\nmsg.payload = {\n\n    unused1 : eileenInput[0],\n    unused2 : eileenInput[1],\n    brigthness : eileenInput[2],\n    actuationStrength: eileenInput[3],\n    actuation : count,\n    actuationFlag : eileenInput[6],\n    pin5 : eileenInput[7],\n    pin4 : eileenInput[8],\n    pin2 : eileenInput[9]\n}\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 240,
+        "wires": [
+            [
+                "638022d174276aae"
+            ]
+        ]
+    },
+    {
+        "id": "cd68110b324bfedc",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Erin Input Parse",
+        "func": "let erinInput = msg.payload.iolink.value\nlet count = ((255 * erinInput[4]) + erinInput[5])\n\nmsg.payload = {\n\n    unused1 : erinInput[0],\n    unused2 : erinInput[1],\n    brigthness : erinInput[2],\n    actuationStrength: erinInput[3],\n    actuation : count,\n    actuationFlag : erinInput[6],\n    pin5 : erinInput[7],\n    pin4 : erinInput[8],\n    pin2 : erinInput[9]\n}\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 300,
+        "wires": [
+            [
+                "574f06f74fc33e87"
+            ]
+        ]
+    },
+    {
+        "id": "2c5f7c3f9aa0a08b",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Allyshia  Input Parse",
+        "func": "let allyshiaInput = msg.payload.iolink.value\nlet count = ((255 * allyshiaInput[4]) + allyshiaInput[5])\n\nmsg.payload = {\n\n    unused1 : allyshiaInput[0],\n    unused2 : allyshiaInput[1],\n    brigthness : allyshiaInput[2],\n    actuationStrength: allyshiaInput[3],\n    actuation : count,\n    actuationFlag : allyshiaInput[6],\n    pin5 :  allyshiaInput[7],\n    pin4 : allyshiaInput[8],\n    pin2 : allyshiaInput[9]\n}\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 360,
+        "wires": [
+            [
+                "8941a4dd3f13741a"
+            ]
+        ]
+    },
+    {
+        "id": "5a47aa4fe6cc0b79",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Tyler Input Parse",
+        "func": "let tylerInput = msg.payload.iolink.value\nlet count = ((255 * tylerInput[4]) + tylerInput[5])\n\nmsg.payload = {\n\n    unused1 : tylerInput[0],\n    unused2 : tylerInput[1],\n    brigthness : tylerInput[2],\n    actuationStrength: tylerInput[3],\n    actuation : count,\n    actuationFlag : tylerInput[6],\n    pin5 :  tylerInput[7],\n    pin4 : tylerInput[8],\n    pin2 : tylerInput[9]\n}\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 420,
+        "wires": [
+            [
+                "06979cdfa906c942"
+            ]
+        ]
+    },
+    {
+        "id": "511f53f761cd3206",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Eli Input Parse",
+        "func": "let eliInput = msg.payload.iolink.value\nlet count = ((255 * eliInput[4]) + eliInput[5])\n\nmsg.payload = {\n\n    unused1 : eliInput[0],\n    unused2 : eliInput[1],\n    brigthness : eliInput[2],\n    actuationStrength: eliInput[3],\n    actuation : count,\n    actuationFlag : eliInput[6],\n    pin5 :  eliInput[7],\n    pin4 : eliInput[8],\n    pin2 : eliInput[9]\n}\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 480,
+        "wires": [
+            [
+                "5ebafe61600cbebd"
+            ]
+        ]
+    },
+    {
+        "id": "5e001f9795c34d25",
+        "type": "mqtt in",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "toggleInc",
+        "topic": "ImpactProcessData/iolink/v1/devices/master1port7/processdata/getdata/value",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "9da3316decaa41f7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 220,
+        "y": 120,
+        "wires": [
+            [
+                "ed2902153e1e6b33"
+            ]
+        ]
+    },
+    {
+        "id": "ed2902153e1e6b33",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "setInc",
+        "func": "let toggleInput = msg.payload.iolink.value \n\nif(toggleInput[8] == 0x1 ) {\n    flow.set(\"toggleState\", 1);\n}\nelse {\n    flow.set(\"toggleState\", 0)\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1125bd67cf385f8d",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Sean read acutation flag",
+        "func": "let seanActuationFlag = msg.payload.actuationFlag \nflow.set(\"seanActuationFlag\", seanActuationFlag);\nflow.set(\"seanWigTotal\", 10)\n\n\n\n\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 180,
+        "wires": [
+            [
+                "fbdfb51dfeddf206"
+            ]
+        ]
+    },
+    {
+        "id": "638022d174276aae",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Eileen Read Actuation Flag",
+        "func": "let eileenActuationFlag = msg.payload.actuationFlag \nflow.set(\"eileenActuationFlag\", eileenActuationFlag);\nflow.set(\"eileenWigTotal\", 10)\n\n\n\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 700,
+        "y": 240,
+        "wires": [
+            [
+                "4f10ae7e12ad6c99"
+            ]
+        ]
+    },
+    {
+        "id": "4f10ae7e12ad6c99",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Eileen Increase Wig Count",
+        "func": "    if (flow.get(\"eileenWigGoal\") === undefined) {\n        flow.set(\"eileenWigGoal\", 0);\n    }\n    if (flow.get(\"eileenTotalWig\") === undefined) {\n        flow.set(\"eileenTotalWig\", 10); // default total\n    }\n\n// Read current value from flow (or default to 0)\n    let val = Number(flow.get(\"eileenWigGoal\") || 0);\n    let last = val\n    flow.set(\"lastEileenWigGoal\", last)\n\n    if(flow.get(\"toggleState\") && flow.get(\"eileenActuationFlag\") && !flow.get(\"decState\")) {\n        val++        \n        flow.set(\"eileenWigGoal\", val)\n        node.warn(\"incrementing\")\n    }\n    else if(flow.get(\"decState\") && flow.get(\"eileenActuationFlag\") && !flow.get(\"toggleState\")) {\n        val--\n        flow.set(\"eileenWigGoal\", val)\n        node.warn(\"decrementing\")\n    }\n    else if(flow.get(\"eileenActuationFlag\") && !flow.get(\"toggleState\") && !flow.get(\"decState\"))\n    {\n\n    }\n    else if(flow.get(\"toggleState\") && flow.get(\"decState\"))\n    {\n        node.warn(\"Error: both toggle bottoms actuated\")\n    }\n\n    return msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 240,
+        "wires": [
+            [
+                "caf969975948ecb8"
+            ]
+        ]
+    },
+    {
+        "id": "574f06f74fc33e87",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Erin Read Actuation Flag",
+        "func": "let erinActuationFlag = msg.payload.actuationFlag \nflow.set(\"erinActuationFlag\", erinActuationFlag);\nflow.set(\"erinWigTotal\", 10)\n\n\n\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 300,
+        "wires": [
+            [
+                "9ab675a424abef83"
+            ]
+        ]
+    },
+    {
+        "id": "9ab675a424abef83",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Erin Increase Wig Count",
+        "func": "    if (flow.get(\"erinWigGoal\") === undefined) {\n        flow.set(\"erinWigGoal\", 0);\n    }\n    if (flow.get(\"erinTotalWig\") === undefined) {\n        flow.set(\"erinTotalWig\", 10); // default total\n    }\n\n// Read current value from flow (or default to 0)\n    let val = Number(flow.get(\"erinWigGoal\") || 0);\n    flow.set(\"lastErinWigGoal\", val)\n\n    let displayPercentage; \n\n    if(flow.get(\"toggleState\") && flow.get(\"erinActuationFlag\") && !flow.get(\"decState\")) {\n        val++\n        flow.set(\"erinWigGoal\", val)\n        node.warn(\"incrementing\")\n        \n    }\n    else if(flow.get(\"decState\") && flow.get(\"erinActuationFlag\") && !flow.get(\"toggleState\")) {\n        val--\n        flow.set(\"erinWigGoal\", val)\n        node.warn(\"decrementing\")\n    }\n    else if(flow.get(\"erinActuationFlag\") && !flow.get(\"toggleState\") && !flow.get(\"decState\"))\n    {\n\n    }\n    else if(flow.get(\"erinState\") && flow.get(\"erinState\"))\n    {\n        node.warn(\"Error: both toggle bottoms actuated\")\n    }\n\n    return msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 930,
+        "y": 300,
+        "wires": [
+            [
+                "fbd06eed7192ce44"
+            ]
+        ]
+    },
+    {
+        "id": "8941a4dd3f13741a",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Allyshia Read Actuation Flag",
+        "func": "let allyshiaActuationFlag = msg.payload.actuationFlag \nflow.set(\"allyshiaActuationFlag\", allyshiaActuationFlag);\nflow.set(\"allyshiaWigTotal\", 10)\n\n\n\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 360,
+        "wires": [
+            [
+                "2394202e81aa451d"
+            ]
+        ]
+    },
+    {
+        "id": "06979cdfa906c942",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Tyler Read Actuation Flag",
+        "func": "let tylerActuationFlag = msg.payload.actuationFlag \nflow.set(\"tylerActuationFlag\", tylerActuationFlag);\nflow.set(\"tylerWigTotal\", 10)\n\n\n\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 690,
+        "y": 420,
+        "wires": [
+            [
+                "63acda3532712f11"
+            ]
+        ]
+    },
+    {
+        "id": "63acda3532712f11",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Tyler Increase Wig Count",
+        "func": "if (flow.get(\"tylerWigGoal\") === undefined) {\n    flow.set(\"tylerWigGoal\", 0);\n}\nif (flow.get(\"tylerTotalWig\") === undefined) {\n    flow.set(\"tylerTotalWig\", 10); // default total\n}\n\n// Read current value from flow (or default to 0)\nlet val = Number(flow.get(\"tylerWigGoal\") || 0);\nflow.set(\"lastTylerWigGoal\", val)\n\nlet displayPercentage;\n\nif (flow.get(\"toggleState\") && flow.get(\"tylerActuationFlag\") && !flow.get(\"decState\")) {\n    val++\n    flow.set(\"tylerWigGoal\", val)\n    node.warn(\"incrementing\")\n\n}\nelse if (flow.get(\"decState\") && flow.get(\"tylerActuationFlag\") && !flow.get(\"toggleState\")) {\n    val--\n    flow.set(\"tylerWigGoal\", val)\n    node.warn(\"decrementing\")\n}\nelse if (flow.get(\"tylerActuationFlag\") && !flow.get(\"toggleState\") && !flow.get(\"decState\")) {\n\n}\nelse if (flow.get(\"toggleState\") && flow.get(\"decState\")) {\n    node.warn(\"Error: both toggle bottoms actuated\")\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 970,
+        "y": 420,
+        "wires": [
+            [
+                "8c697a4d7d0be80e"
+            ]
+        ]
+    },
+    {
+        "id": "5ebafe61600cbebd",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Eli Read Actuation Flag",
+        "func": "let eliActuationFlag = msg.payload.actuationFlag \nflow.set(\"eliActuationFlag\", eliActuationFlag);\nflow.set(\"eliWigTotal\", 10)\n\n\n\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 480,
+        "wires": [
+            [
+                "5b545faf029dc08e"
+            ]
+        ]
+    },
+    {
+        "id": "5b545faf029dc08e",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Eli Increase Wig Count",
+        "func": "if (flow.get(\"eliWigGoal\") === undefined) {\n    flow.set(\"eliWigGoal\", 0);\n}\nif (flow.get(\"eliTotalWig\") === undefined) {\n    flow.set(\"eliTotalWig\", 10); // default total\n}\n\n// Read current value from flow (or default to 0)\nlet val = Number(flow.get(\"eliWigGoal\") || 0);\nflow.set(\"lastEliWigGoal\", val)\nlet displayPercentage;\n\nif (flow.get(\"toggleState\") && flow.get(\"eliActuationFlag\") && !flow.get(\"decState\")) {\n    val++\n    flow.set(\"eliWigGoal\", val)\n    node.warn(\"incrementing\")\n\n}\nelse if (flow.get(\"decState\") && flow.get(\"eliActuationFlag\") && !flow.get(\"toggleState\")) {\n    val--\n    flow.set(\"eliWigGoal\", val)\n    node.warn(\"decrementing\")\n}\nelse if (flow.get(\"eliActuationFlag\") && !flow.get(\"toggleState\") && !flow.get(\"decState\")) {\n\n}\nelse if (flow.get(\"toggleState\") && flow.get(\"decState\")) {\n    node.warn(\"Error: both toggle bottoms actuated\")\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 480,
+        "wires": [
+            [
+                "2cc384858c75d2dd"
+            ]
+        ]
+    },
+    {
+        "id": "98c116be8163f5bb",
+        "type": "mqtt in",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "toggleDec",
+        "topic": "ImpactProcessData/iolink/v1/devices/master1port8/processdata/getdata/value",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "9da3316decaa41f7",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 220,
+        "y": 60,
+        "wires": [
+            [
+                "7d7e508ecf348e06"
+            ]
+        ]
+    },
+    {
+        "id": "7d7e508ecf348e06",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "setDec",
+        "func": "let toggleInput = msg.payload.iolink.value \n\nif(toggleInput[8] == 0x1 ) {\n    flow.set(\"decState\", 1);\n}\nelse {\n    flow.set(\"decState\", 0)\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2394202e81aa451d",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Allyshia Increase Wig Count",
+        "func": "    if (flow.get(\"allyshiaWigGoal\") === undefined) {\n        flow.set(\"allyshaWigGoal\", 0);\n    }\n    if (flow.get(\"allyshiaTotalWig\") === undefined) {\n        flow.set(\"allyshiaTotalWig\", 10); // default total\n    }\n\n// Read current value from flow (or default to 0)\n    let val = Number(flow.get(\"allyshiaWigGoal\") || 0);\n    flow.set(\"lastAllyshiaWigGoal\", val)\n    let displayPercentage; \n\n    if(flow.get(\"toggleState\") && flow.get(\"allyshiaActuationFlag\") && !flow.get(\"decState\")) {\n        val++\n        flow.set(\"allyshiaWigGoal\", val)\n        node.warn(\"incrementing\")\n        \n    }\n    else if(flow.get(\"decState\") && flow.get(\"allyshiaActuationFlag\") && !flow.get(\"toggleState\")) {\n        val--\n        flow.set(\"allyshiaWigGoal\", val)\n        node.warn(\"decrementing\")\n    }\n    else if(flow.get(\"allyshiaActuationFlag\") && !flow.get(\"toggleState\") && !flow.get(\"decState\"))\n    {\n\n    }\n    else if(flow.get(\"toggleState\") && flow.get(\"decState\"))\n    {\n        node.warn(\"Error: both toggle bottoms actuated\")\n    }\n\n    return msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1040,
+        "y": 360,
+        "wires": [
+            [
+                "6d29c73c61d82029"
+            ]
+        ]
+    },
+    {
+        "id": "b8d86a353267c8f8",
+        "type": "debug",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1200,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "762ae2afc4a669c3",
+        "type": "postgresql",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "",
+        "query": "",
+        "postgreSQLConfig": "e4781471c216492e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 1330,
+        "y": 180,
+        "wires": [
+            [
+                "b8d86a353267c8f8"
+            ]
+        ]
+    },
+    {
+        "id": "6112b8792ba9af8e",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "send to db ",
+        "func": "let milestone = Number(flow.get(\"seanWigGoal\") || 0);\nlet total = Number(flow.get(\"seanWigTotal\") || 0);\nlet date = new Date().toISOString().split('T')[0];\n\n\nif (milestone != (Number(flow.get(\"lastSeanWigGoal\") || 0))) {\nmsg.query = `INSERT INTO scoreboard (firstname, milestone, total, date) VALUES ('Sean', ${milestone}, ${total}, '${date}')`;\nmsg.payload = null; // payload is ignored in raw mode\nreturn msg;\n}\nelse {\n    return null;\n}\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1170,
+        "y": 180,
+        "wires": [
+            [
+                "762ae2afc4a669c3"
+            ]
+        ]
+    },
+    {
+        "id": "fbdfb51dfeddf206",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Sean Increase Wig Count",
+        "func": "if (flow.get(\"seanWigGoal\") === undefined) {\n    flow.set(\"seanWigGoal\", 0);\n}\nif (flow.get(\"seanTotalWig\") === undefined) {\n    flow.set(\"seanTotalWig\", 10); // default total\n}\n\n// Read current value from flow (or default to 0)\nlet val = Number(flow.get(\"seanWigGoal\") || 0);\nflow.set(\"lastSeanWigGoal\", val)\n\n// Increment\n    let dispalyPercentage; \n    if(flow.get(\"toggleState\") && flow.get(\"seanActuationFlag\") && !flow.get(\"decState\")) {\n        \n        val++\n        flow.set(\"seanWigGoal\", val)\n        node.warn(\"incrementing\")\n    \n    }\n    else if(flow.get(\"decState\") && flow.get(\"seanActuationFlag\") && !flow.get(\"toggleState\")) {\n        val--        \n        flow.set(\"seanWigGoal\", val)\n        node.warn(\"decrementing\")\n    }\n    else if(flow.get(\"seanActuationFlag\") && !flow.get(\"toggleState\") && !flow.get(\"decState\"))\n    {\n        dispalyPercentage = 1;\n        node.warn(\"displaying percentage\")\n        flow.set(\"seanPercentage\", flow.get(\"seanWigGoal\") / flow.get(\"seanWigTotal\"));\n        //display wig count in precentage\n    }\n    else if(flow.get(\"toggleState\") && flow.get(\"decState\"))\n    {\n        node.warn(\"Error: both toggle bottoms actuated\")\n    }\n\n    return msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 950,
+        "y": 180,
+        "wires": [
+            [
+                "6112b8792ba9af8e"
+            ]
+        ]
+    },
+    {
+        "id": "caf969975948ecb8",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "send to db ",
+        "func": "let milestone = Number(flow.get(\"eileenWigGoal\") || 0);\nlet total = Number(flow.get(\"eileenWigTotal\") || 0);\nlet date = new Date().toISOString().split('T')[0];\n\n\nif(milestone != Number(flow.get(\"lastEileenWigGoal\")) || 0) {\n    msg.query = `INSERT INTO scoreboard (firstname, milestone, total, date) VALUES ('Eileen', ${milestone}, ${total}, '${date}')`;\n    msg.payload = null; // payload is ignored in raw mode\n    return msg;\n}\nelse {\n    return null;\n}",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1230,
+        "y": 240,
+        "wires": [
+            [
+                "e2d065b57f0f63b7"
+            ]
+        ]
+    },
+    {
+        "id": "fbd06eed7192ce44",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "send to db ",
+        "func": "let milestone = Number(flow.get(\"erinWigGoal\") || 0);\nlet total = Number(flow.get(\"erinWigTotal\") || 0);\nlet date = new Date().toISOString().split('T')[0];\n\nif(milestone != Number(flow.get(\"lastErinWigGoal\") || 0)) {\n    msg.query = `INSERT INTO scoreboard (firstname, milestone, total, date) VALUES ('Erin', ${milestone}, ${total}, '${date}')`;\n    msg.payload = null; // payload is ignored in raw mode\n    return msg;\n}\nelse {\n    return null;\n}\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1210,
+        "y": 300,
+        "wires": [
+            [
+                "c079250bb343d2e8"
+            ]
+        ]
+    },
+    {
+        "id": "6d29c73c61d82029",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "send to db ",
+        "func": "let milestone = Number(flow.get(\"allyshiaWigGoal\") || 0);\nlet total = Number(flow.get(\"allyshiaWigTotal\") || 0);\nlet date = new Date().toISOString().split('T')[0];\n\nif(milestone != Number(flow.get(\"lastAllyshiaWigGoal\") || 0 )) {\n    msg.query = `INSERT INTO scoreboard (firstname, milestone, total, date) VALUES ('Allyshia', ${milestone}, ${total}, '${date}')`;\n    msg.payload = null; // payload is ignored in raw mode\n    return msg;\n}\nelse {\n    return null;\n}\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1270,
+        "y": 360,
+        "wires": [
+            [
+                "61374e74e7532d43"
+            ]
+        ]
+    },
+    {
+        "id": "8c697a4d7d0be80e",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "send to db ",
+        "func": "let milestone = Number(flow.get(\"tylerWigGoal\") || 0);\nlet total = Number(flow.get(\"tylerWigTotal\") || 0);\nlet date = new Date().toISOString().split('T')[0];\n\nif(milestone != Number(flow.get(\"lastTylerWigGoal\") || 0)) {\n    msg.query = `INSERT INTO scoreboard (firstname, milestone, total, date) VALUES ('Tyler', ${milestone}, ${total}, '${date}')`;\n    msg.payload = null; // payload is ignored in raw mode\n    return msg;\n}\nelse {\n    return null;\n}\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1230,
+        "y": 420,
+        "wires": [
+            [
+                "290c43a53d32c670"
+            ]
+        ]
+    },
+    {
+        "id": "2cc384858c75d2dd",
+        "type": "function",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "send to db ",
+        "func": "let milestone = Number(flow.get(\"eliWigGoal\") || 0);\nlet total = Number(flow.get(\"eliWigTotal\") || 0);\nlet date = new Date().toISOString().split('T')[0];\n\nif(milestone != Number(flow.get(\"lastEliWigGoal\") || 0)) {\n    msg.query = `INSERT INTO scoreboard (firstname, milestone, total, date) VALUES ('Eli', ${milestone}, ${total}, '${date}')`;\n    msg.payload = null; // payload is ignored in raw mode\n    return msg;\n}\nelse { \n    return null;\n}\n\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1170,
+        "y": 480,
+        "wires": [
+            [
+                "1f341d2e4349a371"
+            ]
+        ]
+    },
+    {
+        "id": "e2d065b57f0f63b7",
+        "type": "postgresql",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "",
+        "query": "",
+        "postgreSQLConfig": "e4781471c216492e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 1390,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c079250bb343d2e8",
+        "type": "postgresql",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "",
+        "query": "",
+        "postgreSQLConfig": "e4781471c216492e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 1390,
+        "y": 300,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "61374e74e7532d43",
+        "type": "postgresql",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "",
+        "query": "",
+        "postgreSQLConfig": "e4781471c216492e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 1450,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "290c43a53d32c670",
+        "type": "postgresql",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "",
+        "query": "",
+        "postgreSQLConfig": "e4781471c216492e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 1410,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1f341d2e4349a371",
+        "type": "postgresql",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "",
+        "query": "",
+        "postgreSQLConfig": "e4781471c216492e",
+        "split": false,
+        "rowsPerMsg": 1,
+        "outputs": 1,
+        "x": 1370,
+        "y": 480,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d8f7089bdb4a6fe9",
+        "type": "comment",
+        "z": "7ec6ad8ddc4bc84a",
+        "name": "Input for each port",
+        "info": "input for each port",
+        "x": 750,
+        "y": 60,
+        "wires": []
+    }
+]
