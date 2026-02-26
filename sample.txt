@@ -8,3 +8,5 @@ setting led color to ring, flash and number 42
   "Offset": "PRE_BUTTON_MODE",
   "Payload": "ENABLED/42/COLGREEN/FLASH_RING"
 }
+
+em78g8BRPQ06Qe72rrcsSNrAA679gJfQEFE-6ggA6fbfY1hEGmQMXzil0FdfE1Ft873yliqI_3PY-t4BwBnH7g==

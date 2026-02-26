@@ -438,7 +438,7 @@
                 "types": [
                     "powerbi-connection"
                 ],
-                "enabled": true,
+                "enabled": false,
                 "local": true,
                 "user": false,
                 "module": "node-red-contrib-powerbi",
@@ -449,7 +449,7 @@
                 "types": [
                     "powerbi-groups"
                 ],
-                "enabled": true,
+                "enabled": false,
                 "local": true,
                 "user": false,
                 "module": "node-red-contrib-powerbi",
@@ -460,7 +460,7 @@
                 "types": [
                     "powerbi-reports"
                 ],
-                "enabled": true,
+                "enabled": false,
                 "local": true,
                 "user": false,
                 "module": "node-red-contrib-powerbi",
@@ -471,7 +471,7 @@
                 "types": [
                     "powerbi-import"
                 ],
-                "enabled": true,
+                "enabled": false,
                 "local": true,
                 "user": false,
                 "module": "node-red-contrib-powerbi",
@@ -482,7 +482,7 @@
                 "types": [
                     "powerbi-dataset"
                 ],
-                "enabled": true,
+                "enabled": false,
                 "local": true,
                 "user": false,
                 "module": "node-red-contrib-powerbi",
@@ -493,7 +493,7 @@
                 "types": [
                     "powerbi-export"
                 ],
-                "enabled": true,
+                "enabled": false,
                 "local": true,
                 "user": false,
                 "module": "node-red-contrib-powerbi",
@@ -504,7 +504,7 @@
                 "types": [
                     "powerbi-dashboards"
                 ],
-                "enabled": true,
+                "enabled": false,
                 "local": true,
                 "user": false,
                 "module": "node-red-contrib-powerbi",
@@ -574,11 +574,33 @@
                 "types": [
                     "influxdb-line-protocol"
                 ],
-                "enabled": true,
+                "enabled": false,
                 "local": true,
                 "user": false,
                 "module": "@wz2b/node-red-influxdb-line-protocol",
                 "file": "/data/node_modules/@wz2b/node-red-influxdb-line-protocol/influxdb-line-protocol.js"
+            }
+        }
+    },
+    "node-red-contrib-influxdb": {
+        "name": "node-red-contrib-influxdb",
+        "version": "0.7.0",
+        "local": true,
+        "user": true,
+        "nodes": {
+            "influxdb": {
+                "name": "influxdb",
+                "types": [
+                    "influxdb",
+                    "influxdb out",
+                    "influxdb batch",
+                    "influxdb in"
+                ],
+                "enabled": true,
+                "local": true,
+                "user": false,
+                "module": "node-red-contrib-influxdb",
+                "file": "/data/node_modules/node-red-contrib-influxdb/influxdb.js"
             }
         }
     }
